@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Ejercicio3874262.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+            <Label Text="Operación matemática"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   HorizontalOptions="Center"></Label>
+            <Label Text="[(A+B)**2]/3"
+                   FontSize="26"
+                   FontAttributes="Italic"
+                   HorizontalTextAlignment="Center"
+                   HorizontalOptions="Center"></Label>
+
+            <Entry x:Name="Entryprimernumero"
+                   Placeholder="Ingresa un numero"
+                   Keyboard="Numeric"></Entry>
+            <Entry x:Name="Entrysegundonumero"
+                   Placeholder="Ingresa otro numero"
+                   Keyboard="Numeric"></Entry>
+
+            <Label x:Name="labelresultado"
+                   FontSize="24"
+                   HorizontalOptions="Center"></Label>
+
+            <Button
+                x:Name="sumarBtn"
+                Text="Click me" 
+                Clicked="sumarBtn_Clicked_1"
+                HorizontalOptions="Center" />
+
+            <Grid ColumnDefinitions="*, *, *" Margin="10, 5, 10, 0" BackgroundColor="#F0F0F0">
+                <Label Grid.Column="0" Text="Número 1" FontAttributes="Bold" FontSize="Medium" HorizontalOptions="Center" TextColor="#333333"/>
+                <Label Grid.Column="1" Text="Número 2" FontAttributes="Bold" FontSize="Medium" HorizontalOptions="Center" TextColor="#333333"/>
+                <Label Grid.Column="2" Text="Resultado" FontAttributes="Bold" FontSize="Medium" HorizontalOptions="Center" TextColor="#333333"/>
+            </Grid>
+
+            <ListView x:Name="listview" 
+                      FlexLayout.Grow="1" 
+                      HasUnevenRows="False" 
+                      ItemTapped="listview_ItemTapped"
+                      SeparatorVisibility="Default"
+                      RowHeight="40">
+
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Grid ColumnDefinitions="*, *, *" Padding="10, 0, 10, 0" HeightRequest="40">
+
+                                <Label Grid.Column="0" 
+                                       Text="{Binding Numero1}" 
+                                       HorizontalOptions="Center" 
+                                       VerticalOptions="Center"
+                                       TextColor="#1E90FF"
+                                       FontAttributes="Bold"/>
+
+                                <Label Grid.Column="1" 
+                                       Text="{Binding Numero2}" 
+                                       HorizontalOptions="Center" 
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="2" 
+                                       Text="{Binding Suma}" 
+                                       HorizontalOptions="Center" 
+                                       VerticalOptions="Center"
+                                       TextColor="#228B22"
+                                       FontAttributes="Bold"/>
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
